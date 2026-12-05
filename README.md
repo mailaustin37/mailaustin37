@@ -1,10 +1,16 @@
 # Augustine Nwabuwe
 
-Software developer based in the United Kingdom. My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, particularly in Java and JavaScript projects.
+I'm a UK-based senior software developer with over 15 years of experience building applications that organisations rely on every day. My work spans backend services, web applications and cloud deployments. My toolkit includes Java with Spring Boot, JavaScript and TypeScript with React, Node.js with Express, PHP with Laravel, and C# with .NET. I enjoy understanding a problem, turning it into a practical solution, and taking that solution through testing, delivery and ongoing improvement. Maintainability, reliability and security shape how I build: software should be dependable for the people using it and understandable for the people maintaining it.
+
+I believe good software is a team effort. Working well with people is one of my strengths, whether that means listening to users, discussing trade-offs with colleagues, sharing knowledge or helping someone work through a difficult problem. I communicate clearly with technical and non-technical stakeholders, including senior leaders, translating complex technical decisions into practical business terms. I help people understand the options, risks and trade-offs so we can agree on a direction that meets their needs. I value thoughtful code reviews and shared ownership. The most satisfying part of development for me is seeing something we have built together make people's work easier.
+
+Much of my professional work lives in private repositories because it contains sensitive client information and proprietary code. The public work here offers a window into how I investigate problems, test assumptions and collaborate with other developers.
 
 [LinkedIn](https://www.linkedin.com/in/augustinenwabuwe/)
 
 ## Selected open-source contributions
+
+My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, particularly in Java and JavaScript projects.
 
 ### Bucket4j: corrected a retry configuration example
 
