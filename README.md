@@ -10,7 +10,7 @@ Much of my professional work lives in private repositories because it contains s
 
 ## Selected open-source contributions
 
-My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, particularly in Java and JavaScript projects.
+My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
 
 ### Bucket4j: corrected a retry configuration example
 
@@ -38,9 +38,17 @@ Reproduced a class-initialization dependency in a Kotlin object's `init` block, 
 
 Identified how a test's use of `System.lineSeparator()` could leave the intended CRLF case untested or create malformed line endings. Supplied an eight-case source-level reproducer and suggested constructing the input independently of the host separator. These were controlled checks on macOS, not a native Windows test run.
 
-**Outcome:** The PR author revised the tests to construct explicit LF and CRLF input, addressing the gap. PR #20185 remains open.
+**Outcome:** The PR author revised the tests to construct explicit LF and CRLF input, addressing the gap. [PR #20185](https://github.com/spring-projects/spring-security/pull/20185) merged into `7.0.x` on 10 December 2026. The merged change retains those explicit line-ending tests. My contribution was the investigation and test review; the implementation was authored by ngocnhan-tran1996.
 
 [Review and reproducer](https://github.com/spring-projects/spring-security/pull/20185#issuecomment-7408664353) · [Author's test revision](https://github.com/spring-projects/spring-security/commit/95abc35ea916b0c27e2f5bd01b2dfe324d5237f3)
+
+### HTTPX: preserved custom-scheme transport compatibility
+
+Identified that a proposed missing-host validation rule also rejected valid hostless `file:///` URLs before they reached a mounted transport. Supplied an 18-case comparison across synchronous and asynchronous clients and suggested limiting the guard to HTTP and HTTPS.
+
+**Outcome:** The PR author applied the narrower guard and added mounted-file-URL regression tests for both client styles. All 18 comparison checks pass against the revised commit `ebe269f`. [PR #3893](https://github.com/encode/httpx/pull/3893) remains open. My contribution was the compatibility investigation, reproducer and review; the implementation and upstream test changes were authored by MadhurBagdare.
+
+[Review and reproducer](https://github.com/encode/httpx/pull/3893#issuecomment-7532782125) · [Author's response](https://github.com/encode/httpx/pull/3893#issuecomment-7575928579) · [Code and test changes](https://github.com/encode/httpx/commit/ebe269fb2f9f76479f7bee88684838894ebc93d1)
 
 ## Further public investigations
 
@@ -50,4 +58,4 @@ Identified how a test's use of `System.lineSeparator()` could leave the intended
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
 | [Resilience4j #2593](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7259928371) | Compared cancellation through a direct bulkhead/time-limiter path with intermediate completion stages. Supplied five JUnit checks per revision showing a remaining composition limitation. | Review and reproducer published; PR remains open. |
 
-Status checked on 5 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 10 December 2026. Each linked investigation records its test scope and limitations.
