@@ -12,6 +12,14 @@ Much of my professional work lives in private repositories because it contains s
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
 
+### dj-stripe: strengthened webhook validation regression tests
+
+Identified that the existing webhook tests would still pass if either the `livemode` or `account` comparison were removed. Supplied tests covering a changed live/test mode, an account being added, removed or replaced, and a matching-account acceptance case. Verified that the new tests detect those regressions and that the full suite passes with the checks intact.
+
+**Outcome:** The PR author incorporated the test patch in commit [`4a632b3`](https://github.com/dj-stripe/dj-stripe/commit/4a632b37dba0719e22f04f2438f95a4b12b5829d), credited me as co-author, and independently confirmed the test results. [PR #2264](https://github.com/dj-stripe/dj-stripe/pull/2264) remains open. My contribution was the regression-test investigation and patch; the original validation fix was authored by terminalstate.
+
+[Review and test patch](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7605796274) · [Author's acknowledgement](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7609782947)
+
 ### Bucket4j: corrected a retry configuration example
 
 Authored a documentation fix replacing the unsupported `Duration.ofMicros(500)` call with `Duration.ofNanos(500_000)`, preserving the intended delay. Verified the example against Java 17 and 21 API targets, with execution on JDK 21.
@@ -58,4 +66,4 @@ Identified that a proposed missing-host validation rule also rejected valid host
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
 | [Resilience4j #2593](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7259928371) | Compared cancellation through a direct bulkhead/time-limiter path with intermediate completion stages. Supplied five JUnit checks per revision showing a remaining composition limitation. | Review and reproducer published; PR remains open. |
 
-Selected contribution outcomes updated on 10 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 11 December 2026. Each linked investigation records its test scope and limitations.
