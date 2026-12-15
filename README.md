@@ -8,6 +8,14 @@ Much of my professional work lives in private repositories because it contains s
 
 [LinkedIn](https://www.linkedin.com/in/augustinenwabuwe/)
 
+## [RefundSpec](https://github.com/mailaustin37/refundspec)
+
+Two customers are each owed £11. One refund succeeds and the other is pending. If the wrong refund was marked as successful, a test that checks only the totals would still pass.
+
+RefundSpec is a Python command-line tool that finds refund histories your tests can't tell apart. It suggests which extra fields to check and generates a standalone regression test from synthetic examples.
+
+[Try the example](https://github.com/mailaustin37/refundspec#try-it-in-a-minute) · [Download the preview](https://github.com/mailaustin37/refundspec/releases/tag/v0.1.0.dev1)
+
 ## Selected open-source contributions
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
