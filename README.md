@@ -28,6 +28,14 @@ Identified that the existing webhook tests would still pass if either the `livem
 
 [Review and test patch](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7605796274) · [Author's acknowledgement](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7609782947)
 
+### StacksJS refund handling in Stripe Connect
+
+I reproduced a case where disabling a transfer reversal still requested a refund of the platform fee on a destination charge. I shared a failing test and suggested skipping the fee refund by default and rejecting an explicit conflict.
+
+The Stacks team [implemented the change](https://github.com/stacksjs/stacks/commit/617711061bc130dc746a21782a9460134c20d34e), added regression coverage and updated the documentation. I reran seven focused checks against the fix. All seven passed, including the direct-charge case.
+
+[Bug report and reproducer](https://github.com/stacksjs/stacks/issues/3692) · [Maintainer's response](https://github.com/stacksjs/stacks/issues/3692#issuecomment-7740146826)
+
 ### Bucket4j: corrected a retry configuration example
 
 Authored a documentation fix replacing the unsupported `Duration.ofMicros(500)` call with `Duration.ofNanos(500_000)`, preserving the intended delay. Verified the example against Java 17 and 21 API targets, with execution on JDK 21.
