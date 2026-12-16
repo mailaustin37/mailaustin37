@@ -10,11 +10,11 @@ Much of my professional work lives in private repositories because it contains s
 
 ## [RefundSpec](https://github.com/mailaustin37/refundspec)
 
-Two customers are each owed £11. One refund succeeds and the other is pending. If the wrong refund was marked as successful, a test that checks only the totals would still pass.
+A marketplace refunds £25. Your test checks the amount and confirms the seller’s transfer was reversed. Would it catch the platform returning its fee by mistake?
 
-RefundSpec is a Python command-line tool that finds refund histories your tests can't tell apart. It suggests which extra fields to check and generates a standalone regression test from synthetic examples.
+I built RefundSpec to find cases where two different outcomes look identical to a test. I used it while investigating [a refund issue in Stacks](https://github.com/stacksjs/stacks/issues/3692). The maintainer [fixed the issue and added regression tests](https://github.com/stacksjs/stacks/issues/3692#issuecomment-7740146826).
 
-[Try the example](https://github.com/mailaustin37/refundspec#try-it-in-a-minute) · [Download the preview](https://github.com/mailaustin37/refundspec/releases/tag/v0.1.0.dev1)
+[Try the £25 example and tell me what your test checks](https://github.com/mailaustin37/refundspec/issues/1). It runs locally with Python and invented data.
 
 ## Selected open-source contributions
 
