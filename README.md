@@ -32,7 +32,7 @@ Identified that the existing webhook tests would still pass if either the `livem
 
 I reproduced a case where disabling a transfer reversal still requested a refund of the platform fee on a destination charge. I shared a failing test and suggested skipping the fee refund by default and rejecting an explicit conflict.
 
-The Stacks team [implemented the change](https://github.com/stacksjs/stacks/commit/617711061bc130dc746a21782a9460134c20d34e), added regression coverage and updated the documentation. I reran seven focused checks against the fix. All seven passed, including the direct-charge case.
+The Stacks team [implemented the change](https://github.com/stacksjs/stacks/commit/617711061bc130dc746a21782a9460134c20d34e), added regression coverage and updated the documentation. I reran seven focused checks against the fix. All seven passed, including the direct-charge case. Both [StacksJS v0.75.848](https://github.com/stacksjs/stacks/releases/tag/v0.75.848) and [v0.75.852](https://github.com/stacksjs/stacks/releases/tag/v0.75.852) include the fix and regression tests.
 
 [Bug report and reproducer](https://github.com/stacksjs/stacks/issues/3692) · [Maintainer's response](https://github.com/stacksjs/stacks/issues/3692#issuecomment-7740146826)
 
@@ -62,7 +62,7 @@ Reproduced a class-initialization dependency in a Kotlin object's `init` block, 
 
 Identified how a test's use of `System.lineSeparator()` could leave the intended CRLF case untested or create malformed line endings. Supplied an eight-case source-level reproducer and suggested constructing the input independently of the host separator. These were controlled checks on macOS, not a native Windows test run.
 
-**Outcome:** The PR author revised the tests to construct explicit LF and CRLF input, addressing the gap. [PR #20185](https://github.com/spring-projects/spring-security/pull/20185) merged into `7.0.x` on 10 December 2026. The merged change retains those explicit line-ending tests. My contribution was the investigation and test review; the implementation was authored by ngocnhan-tran1996.
+**Outcome:** Following my review, ngocnhan-tran1996 revised the tests to construct LF and CRLF input explicitly. [PR #20185](https://github.com/spring-projects/spring-security/pull/20185) merged into `7.0.x` on 10 December 2026. The [Spring Security 7.0.10](https://github.com/spring-projects/spring-security/releases/tag/7.0.10) release on 17 December includes [both regression tests](https://github.com/spring-projects/spring-security/blob/7.0.10/crypto/src/test/java/org/springframework/security/crypto/encrypt/RsaKeyHelperTests.java#L48-L70).
 
 [Review and reproducer](https://github.com/spring-projects/spring-security/pull/20185#issuecomment-7408664353) · [Author's test revision](https://github.com/spring-projects/spring-security/commit/95abc35ea916b0c27e2f5bd01b2dfe324d5237f3)
 
