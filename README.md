@@ -28,6 +28,14 @@ Identified that the existing webhook tests would still pass if either the `livem
 
 [Review and test patch](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7605796274) · [Author's acknowledgement](https://github.com/dj-stripe/dj-stripe/pull/2264#issuecomment-7609782947)
 
+### dj-stripe regression test for subscription churn
+
+While reviewing [PR #2269](https://github.com/dj-stripe/dj-stripe/pull/2269), I found that calling `churn()` without dates could count the same cancelled subscription once per invoice. With three invoices for one cancelled subscription and two active subscriptions, the calculation returned `3/2` instead of `1/2`.
+
+The PR author [included my assertion and fixed the calculation](https://github.com/dj-stripe/dj-stripe/commit/7cd7173e242a44843d30f93c8d8515381439663f) by counting distinct subscriptions in a single query. I reran all 30 manager tests and three additional checks on SQLite. All passed.
+
+[Review and regression test](https://github.com/dj-stripe/dj-stripe/pull/2269#pullrequestreview-6401881309) · [Author's acknowledgement](https://github.com/dj-stripe/dj-stripe/pull/2269#issuecomment-7826632166)
+
 ### StacksJS refund handling in Stripe Connect
 
 I reproduced a case where disabling a transfer reversal still requested a refund of the platform fee on a destination charge. I shared a failing test and suggested skipping the fee refund by default and rejecting an explicit conflict.
@@ -82,4 +90,4 @@ Identified that a proposed missing-host validation rule also rejected valid host
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
 | [Resilience4j #2593](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7259928371) | Compared cancellation through a direct bulkhead/time-limiter path with intermediate completion stages. Supplied five JUnit checks per revision showing a remaining composition limitation. | Review and reproducer published; PR remains open. |
 
-Selected contribution outcomes updated on 11 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 18 December 2026. Each linked investigation records its test scope and limitations.
