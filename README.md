@@ -10,11 +10,11 @@ Much of my professional work lives in private repositories because it contains s
 
 ## [RefundSpec](https://github.com/mailaustin37/refundspec)
 
-A marketplace refunds £25. Your test checks the amount and confirms the seller’s transfer was reversed. Would it catch the platform returning its fee by mistake?
+A marketplace refunds £25 without reversing the seller’s transfer. Your test checks both details. Would it catch the platform returning its fee by mistake?
 
 I built RefundSpec to find cases where two different outcomes look identical to a test. I used it while investigating [a refund issue in Stacks](https://github.com/stacksjs/stacks/issues/3692). The maintainer [fixed the issue and added regression tests](https://github.com/stacksjs/stacks/issues/3692#issuecomment-7740146826).
 
-[Try the £25 example and tell me what your test checks](https://github.com/mailaustin37/refundspec/issues/1). It runs locally with Python and invented data.
+[Try the £25 refund in your browser](https://mailaustin37.github.io/refundspec/#stacksjs). Compare cases C and D, then tick **Return fee** to see the difference. No installation or sign-up needed.
 
 ## Selected open-source contributions
 
