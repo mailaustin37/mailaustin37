@@ -16,6 +16,12 @@ I built RefundSpec to find cases where two different outcomes look identical to 
 
 [Try the £25 refund in your browser](https://mailaustin37.github.io/refundspec/#stacksjs). Compare cases C and D, then tick **Return fee** to see the difference. No installation or sign-up needed.
 
+**Would your test catch a €25 refund going to the wrong card?**
+
+Only card B is still owed €25. [Try the five cases in RefundSpec](https://mailaustin37.github.io/refundspec/#adyen). Leave **Total** on and tick **Requests**. Compare A and C before you tick **Cards**.
+
+[How I got €8.33 on the wrong card in a local simulation](https://github.com/mailaustin37/refundspec/blob/main/articles/adyen-refunds.md)
+
 ## Selected open-source contributions
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
