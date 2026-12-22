@@ -50,6 +50,14 @@ The Stacks team [implemented the change](https://github.com/stacksjs/stacks/comm
 
 [Bug report and reproducer](https://github.com/stacksjs/stacks/issues/3692) · [Maintainer's response](https://github.com/stacksjs/stacks/issues/3692#issuecomment-7740146826)
 
+### Resilience4j timeout cancellation through a circuit breaker
+
+I reproduced a case where a request timed out but the task kept a worker thread busy. With `TimeLimiter` wrapped directly around `ThreadPoolBulkhead`, the timeout interrupted the worker. Adding a `CircuitBreaker` between them stopped cancellation from reaching the worker.
+
+Mohit Gupta, the PR author, [updated the circuit breaker to forward cancellation and added a regression test](https://github.com/resilience4j/resilience4j/commit/5de7bed5ce784a1358ee9e176d29021fb106d00f). A local rerun confirmed that the timeout now interrupted the worker in that case. [PR #2593](https://github.com/resilience4j/resilience4j/pull/2593) remains open.
+
+[Review and five JUnit checks](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7259928371) · [Author's response](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7959242697)
+
 ### Bucket4j: corrected a retry configuration example
 
 Authored a documentation fix replacing the unsupported `Duration.ofMicros(500)` call with `Duration.ofNanos(500_000)`, preserving the intended delay. Verified the example against Java 17 and 21 API targets, with execution on JDK 21.
@@ -94,6 +102,5 @@ Identified that a proposed missing-host validation rule also rejected valid host
 | --- | --- | --- |
 | [Resilience4j #1653](https://github.com/resilience4j/resilience4j/issues/1653#issuecomment-7219593374) | Built a controlled HTTP retry comparison with eight JUnit checks, separating incoming attempts, breaker rejections, duplicate listeners and Actuator metrics. Extended an earlier contributor's retry hypothesis. | Reproducer published; the original reporter's cause remains unconfirmed. |
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
-| [Resilience4j #2593](https://github.com/resilience4j/resilience4j/pull/2593#issuecomment-7259928371) | Compared cancellation through a direct bulkhead/time-limiter path with intermediate completion stages. Supplied five JUnit checks per revision showing a remaining composition limitation. | Review and reproducer published; PR remains open. |
 
-Selected contribution outcomes updated on 18 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 22 December 2026. Each linked investigation records its test scope and limitations.
