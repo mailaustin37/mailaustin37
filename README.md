@@ -26,6 +26,14 @@ Only card B is still owed €25. [Try the five cases in RefundSpec](https://mail
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
 
+### APScheduler and the missing 03:45 run
+
+On 27 September 2026, the clocks in the Chatham Islands jumped from 02:44:59 to 03:45:00. While reviewing [PR #1147](https://github.com/agronholm/apscheduler/pull/1147), I found that `CronTrigger` skipped all 15 valid daily starts from 03:45 through 03:59. I shared a reproducer and suggested finding the exact instant the clocks changed.
+
+The PR author [confirmed the issue](https://github.com/agronholm/apscheduler/pull/1147#issuecomment-7976141539), [updated the trigger and added regression tests for 03:45 and 03:59](https://github.com/agronholm/apscheduler/commit/a4ee061497a63dc22a741b7c6014224cd96096ec). I reran all 60 daily schedules against that commit. Every result matched the UTC reference.
+
+[My review and test cases](https://github.com/agronholm/apscheduler/pull/1147#pullrequestreview-6451692694) · [How I used BookingSpec to check the missing runs](https://github.com/mailaustin37/bookingspec/blob/main/articles/apscheduler-chatham.md)
+
 ### dj-stripe: strengthened webhook validation regression tests
 
 Identified that the existing webhook tests would still pass if either the `livemode` or `account` comparison were removed. Supplied tests covering a changed live/test mode, an account being added, removed or replaced, and a matching-account acceptance case. Verified that the new tests detect those regressions and that the full suite passes with the checks intact.
