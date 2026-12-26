@@ -78,7 +78,7 @@ Mohit Gupta, the PR author, [updated the circuit breaker to forward cancellation
 
 Authored a documentation fix replacing the unsupported `Duration.ofMicros(500)` call with `Duration.ofNanos(500_000)`, preserving the intended delay. Verified the example against Java 17 and 21 API targets, with execution on JDK 21.
 
-**Outcome:** [PR #650](https://github.com/bucket4j/bucket4j/pull/650) merged on 29 November 2026.
+**Outcome:** [PR #650](https://github.com/bucket4j/bucket4j/pull/650) merged on 29 November 2026. On 26 December 2026, [the maintainer confirmed](https://github.com/bucket4j/bucket4j/pull/650#issuecomment-8101532653) that the corrected example shipped with [Bucket4j 8.24.0](https://github.com/bucket4j/bucket4j/releases/tag/8.24.0).
 
 ### Fastify: clarified serializer lookup after cache eviction
 
