@@ -24,7 +24,15 @@ Only card B is still owed €25. [Try the five cases in RefundSpec](https://mail
 
 ## Selected open-source contributions
 
-My open-source work focuses on reproducible bug investigations, regression tests and practical documentation, across Java, JavaScript and Python projects.
+My open-source work focuses on reproducible bug investigations, regression tests and practical documentation across Java, JavaScript, Python and Ruby projects.
+
+### Solidus and a missed refund retry
+
+A customer returns a $10 order paid for with two $5 payments. The first refund succeeds and the second is declined. On retry, the old code marked the reimbursement complete without contacting the gateway again.
+
+I [shared an RSpec example](https://github.com/solidusio/solidus/pull/6812#issuecomment-8078833369) on [Solidus PR #6812](https://github.com/solidusio/solidus/pull/6812) that checks which payment gets retried. Checking the amount alone would miss a second refund to the wrong card. The [PR author ran the case independently](https://github.com/solidusio/solidus/pull/6812#issuecomment-8092143214) and confirmed that the fix retried only the declined payment.
+
+[Read the investigation](https://github.com/mailaustin37/refundspec/blob/main/articles/solidus-refunds.md) · [Try the four cases in RefundSpec](https://mailaustin37.github.io/refundspec/#solidus)
 
 ### APScheduler and the missing 03:45 run
 
