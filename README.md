@@ -26,6 +26,14 @@ Only card B is still owed €25. [Try the five cases in RefundSpec](https://mail
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation across Java, JavaScript, Python and Ruby projects.
 
+### node-cron and six missing runs
+
+A daily report still ran at 09:00 on Monday after I saved and reloaded its schedule. The next run moved from Tuesday to the following Monday. I [reported two cases on PR #1070](https://github.com/kelektiv/node-cron/pull/1070#pullrequestreview-6516817115) where replacing a day range with a wildcard changed which days matched.
+
+The PR author, [spokodev](https://github.com/kelektiv/node-cron/pull/1070#issuecomment-8127856650), [fixed the formatter and added tests for both cases](https://github.com/kelektiv/node-cron/commit/02db5dcd953762bac50b030c52cd0a3e02619706). I reran 120 schedules across four time zones with BookingSpec. The fix restored all 252 missing runs.
+
+[How a daily cron job became a Monday job](https://github.com/mailaustin37/bookingspec/blob/main/articles/node-cron-roundtrip.md) · [Replay the week in BookingSpec](https://mailaustin37.github.io/bookingspec/#node-cron)
+
 ### Solidus and a missed refund retry
 
 A customer returns a $10 order paid for with two $5 payments. The first refund succeeds and the second is declined. On retry, the old code marked the reimbursement complete without contacting the gateway again.
