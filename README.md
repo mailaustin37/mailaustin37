@@ -26,6 +26,12 @@ Only card B is still owed €25. [Try the five cases in RefundSpec](https://mail
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation across Java, JavaScript, Python and Ruby projects.
 
+### Vendure and the Stripe refund callback
+
+In a local test with a stubbed Stripe client, I changed only the payment passed to Vendure’s refund callback. The outgoing request still targeted the right payment, so the existing test passed. I [shared a test patch on PR #66](https://github.com/vendurehq/community-plugins/pull/66#pullrequestreview-6377318846) that checks which Stripe payment intent reaches the callback.
+
+[Simon Wesp](https://github.com/vendurehq/community-plugins/pull/66#issuecomment-8196604207), the PR author, [updated the test](https://github.com/vendurehq/community-plugins/commit/0cd2ecb790e1e8873ba690d57794403e34ed57ef) to include that check. I [reran the isolated checks](https://github.com/vendurehq/community-plugins/pull/66#issuecomment-8197845912) and confirmed that the revised test catches both an incorrect and a missing payment intent.
+
 ### node-cron and six missing runs
 
 A daily report still ran at 09:00 on Monday after I saved and reloaded its schedule. The next run moved from Tuesday to the following Monday. I [reported two cases on PR #1070](https://github.com/kelektiv/node-cron/pull/1070#pullrequestreview-6516817115) where replacing a day range with a wildcard changed which days matched.
@@ -127,4 +133,4 @@ Identified that a proposed missing-host validation rule also rejected valid host
 | [Resilience4j #1653](https://github.com/resilience4j/resilience4j/issues/1653#issuecomment-7219593374) | Built a controlled HTTP retry comparison with eight JUnit checks, separating incoming attempts, breaker rejections, duplicate listeners and Actuator metrics. Extended an earlier contributor's retry hypothesis. | Reproducer published; the original reporter's cause remains unconfirmed. |
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
 
-Selected contribution outcomes updated on 22 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 29 December 2026. Each linked investigation records its test scope and limitations.
