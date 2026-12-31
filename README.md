@@ -26,6 +26,12 @@ Only card B is still owed €25. [Try the five cases in RefundSpec](https://mail
 
 My open-source work focuses on reproducible bug investigations, regression tests and practical documentation across Java, JavaScript, Python and Ruby projects.
 
+### node-schedule and the first minute after a clock change
+
+When the clocks moved forward in a local test, a job due at 03:45 in the Chatham Islands ran at 04:45. On Lord Howe Island, a job due at 02:30 skipped Sunday altogether. In each case, the job was due at the first valid minute after the jump. My [review of PR #774](https://github.com/node-schedule/node-schedule/pull/774#pullrequestreview-6565295788) included regression tests for both cases.
+
+The [PR author confirmed the problem](https://github.com/node-schedule/node-schedule/pull/774#issuecomment-8233363761), [fixed both cases and added three tests](https://github.com/node-schedule/node-schedule/commit/3d01fa194f87ecaf5f3f1ad5046e08ea5e616c92). All eight checks in the attachment passed on the revised branch. [BookingSpec](https://github.com/mailaustin37/bookingspec) also confirmed the expected times in 360 local checks across three server time zones.
+
 ### Vendure and the Stripe refund callback
 
 In a local test with a stubbed Stripe client, I changed only the payment passed to Vendure’s refund callback. The outgoing request still targeted the right payment, so the existing test passed. I [shared a test patch on PR #66](https://github.com/vendurehq/community-plugins/pull/66#pullrequestreview-6377318846) that checks which Stripe payment intent reaches the callback.
@@ -133,4 +139,4 @@ Identified that a proposed missing-host validation rule also rejected valid host
 | [Resilience4j #1653](https://github.com/resilience4j/resilience4j/issues/1653#issuecomment-7219593374) | Built a controlled HTTP retry comparison with eight JUnit checks, separating incoming attempts, breaker rejections, duplicate listeners and Actuator metrics. Extended an earlier contributor's retry hypothesis. | Reproducer published; the original reporter's cause remains unconfirmed. |
 | [Spring Security #17120](https://github.com/spring-projects/spring-security/pull/17120#issuecomment-7228750200) | Reproduced two password-upgrade configuration gaps involving explicit authentication providers and multiple password-update service beans. Supplied seven JUnit checks on each of two released versions. | Review and reproducer published; PR remains open. |
 
-Selected contribution outcomes updated on 29 December 2026. Each linked investigation records its test scope and limitations.
+Selected contribution outcomes updated on 31 December 2026. Each linked investigation records its test scope and limitations.
